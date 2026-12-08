@@ -42,6 +42,7 @@ In VS Code/Jupyter, select the **Python (ukpyn)** kernel before running tutorial
 | 02 | Fetching Data | Query datasets, filter records, pagination |
 | 03 | Analysis Patterns | Common analysis workflows with pandas |
 | 10 | [Powerflow Quality Control](10-powerflow-quality-control.ipynb) | LTDS-to-powerflow QC with redaction, anomalies, step changes, and balance checks |
+| 12 | [Smart Meter Voltage Data](12-smart-meter-voltage-data.ipynb) | **Restricted access** (SAS token): load smart meter voltage, LCT, and weather data into pandas; statutory limits, solar PV, and weather analysis |
 
 ## Running Tutorials
 

@@ -246,6 +246,40 @@ Additional dataset groups are accessible directly via the registry (no dedicated
 
 See full API usage patterns in the docs site: https://ukpn-dso.github.io/ukpyn/
 
+### Restricted smart meter data (SAS access)
+
+Granular smart meter data is distributed as Parquet (or CSV) files from Azure Blob Storage to approved users only. The data location is built into the package; access is granted by the UK Power Networks DSO team, who issue a read-only, time-limited SAS token. No credentials ship with this package.
+
+```bash
+uv pip install "ukpyn[smart-meter]"
+```
+
+Add the SAS token you were issued to your `.env` file (never commit it). Only the token is needed, not the URL:
+
+```bash
+UKPN_SMART_METER_SAS_TOKEN="sv=...&sp=rl&se=...&sig=..."
+```
+
+Optional: `UKPN_SMART_METER_URL` overrides the storage location, and `UKPN_SMART_METER_SAS_URL` (a full URL including the token) is still accepted.
+
+```python
+from ukpyn.integrations import smart_meter
+
+smart_meter.list_files(prefix="year=2024/")  # browse available files
+smart_meter.preview(
+    "readings.csv", nrows=5
+)  # peek at a large CSV without downloading it
+df = smart_meter.load("year=2024/month=01/part-0.parquet")  # one file -> DataFrame
+df = smart_meter.load_many(  # many files -> one DataFrame
+    prefix="year=2024/",
+    columns=["meter_id", "timestamp", "kwh"],
+    cache_dir="data/smart_meter",  # download once, reuse locally
+)
+smart_meter.download_all(prefix="year=2024/", dest_dir="data/smart_meter")
+```
+
+The reader is chosen from the file extension (`.parquet` or `.csv`). Hive-style folders such as `year=2024/month=01/` are added as columns. If the SAS token is missing, invalid, expired or revoked, an `AuthenticationError` is raised. To request access, contact dso.data@ukpowernetworks.co.uk. See [tutorial 12](tutorials/12-smart-meter-voltage-data.ipynb) for a worked example.
+
 ## Licence Areas
 
 UK Power Networks operates three distribution licence areas:

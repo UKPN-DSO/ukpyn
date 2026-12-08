@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `ukpyn.integrations.smart_meter`: restricted smart meter Parquet data from Azure Blob Storage (`dsodataset/smart_meter_voltage_competition`), authenticated with a user-issued SAS token (`UKPN_SMART_METER_SAS_TOKEN`). Supports listing files, downloading with local caching, previewing large CSVs without a full download, and loading one or many Parquet or CSV files into a pandas DataFrame. Install with `pip install ukpyn[smart-meter]`.
+- Tutorial 12 (`tutorials/12-smart-meter-voltage-data.ipynb`): loading and analysing the restricted smart meter voltage dataset.
+
 ## [1.4.4] - 2026-10-21
 
 ### Security
