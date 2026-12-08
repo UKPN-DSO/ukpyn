@@ -10,6 +10,7 @@ Tests requiring API access are marked with @pytest.mark.integration.
 """
 
 import json
+import os
 from pathlib import Path
 
 import pytest
@@ -120,6 +121,11 @@ class TestTutorialNotebooksExecute:
                 "Set it in your environment or .env file, then rerun with: "
                 "pytest -m integration"
             )
+
+        if "smart-meter" in notebook_path.stem and not os.getenv(
+            "UKPN_SMART_METER_SAS_TOKEN"
+        ):
+            pytest.skip("UKPN_SMART_METER_SAS_TOKEN is required (restricted data).")
 
         try:
             import nbformat

@@ -6,6 +6,8 @@ Each integration requires additional dependencies that are not installed by defa
 Available integrations:
     - weather: Weather data via earthkit-data (install: pip install ukpyn[weather])
     - energy_market: Energy market data via Elexon (install: pip install ukpyn[energy-market])
+    - smart_meter: Restricted smart meter Parquet data from Azure Blob Storage via
+      SAS URL (install: pip install ukpyn[smart-meter])
 
 Usage:
     # Import will raise helpful error if deps not installed
@@ -23,6 +25,7 @@ Usage:
 _AVAILABLE_INTEGRATIONS = {
     "weather": "ukpyn.integrations.weather",
     "energy_market": "ukpyn.integrations.energy_market",
+    "smart_meter": "ukpyn.integrations.smart_meter",
 }
 
 
@@ -31,7 +34,7 @@ def is_available(integration: str) -> bool:
     Check if an integration's dependencies are installed.
 
     Args:
-        integration: Name of the integration ('weather', 'energy_market')
+        integration: Name of the integration ('weather', 'energy_market', 'smart_meter')
 
     Returns:
         True if the integration can be imported, False otherwise
@@ -54,6 +57,12 @@ def is_available(integration: str) -> bool:
         elif integration == "energy_market":
             # Check for elexon deps when implemented
             return False  # Not yet implemented
+        elif integration == "smart_meter":
+            import azure.storage.blob  # noqa: F401
+            import pandas  # noqa: F401
+            import pyarrow  # noqa: F401
+
+            return True
     except ImportError:
         return False
 
